@@ -20,9 +20,17 @@ export default function Registration() {
   const [success, setSuccess] = useState("");
   const [captchaToken, setCaptchaToken] = useState(false);
   const [cashModal, setCashModal] = useState(false);
-  const [cashDonor, setCashDonor] = useState({ name: "", phone: "", email: "", amount: "" });
+  const [paymentMode, setPaymentMode] = useState("UPI");
+  const [cashDonor, setCashDonor] = useState({ name: "", phone: "", email: "", aadhaarNumber: "", panNumber: "", address: "", amount: "" });
   const [cashLoading, setCashLoading] = useState(false);
   const [cashError, setCashError] = useState("");
+
+  const clampCashAmount = (value) => {
+    if (value === "" || value === null || value === undefined) return "";
+    const numericValue = Number(value);
+    if (Number.isNaN(numericValue)) return "";
+    return String(Math.min(Math.max(numericValue, 1), 2000));
+  };
 
   const tabBtn = (active) => ({
     flex: 1, padding: "12px 20px", fontFamily: "var(--f-body)", fontSize: "0.88rem", fontWeight: 600,
@@ -54,7 +62,8 @@ export default function Registration() {
       } else if (method === "cash") {
         // Open the cash donor popup instead of submitting admin's details
         setLoading(false);
-        setCashDonor({ name: "", phone: "", email: "", amount: amount });
+        setPaymentMode("UPI");
+        setCashDonor({ name: "", phone: "", email: "", aadhaarNumber: "", panNumber: "", address: "", amount: amount });
         setCashError("");
         setCashModal(true);
         return;
@@ -119,7 +128,7 @@ export default function Registration() {
                     style={{ display: "flex", alignItems: "center", gap: 10, background: `${getMethodColor()}10`, border: `1px solid ${getMethodColor()}30`, borderRadius: 12, padding: "12px 16px", marginBottom: 22 }}>
                     {method === "website" && <><Globe size={16} color={getMethodColor()} /><span style={{ fontFamily: "var(--f-body)", fontSize: "0.82rem", color: "#555" }}>You'll be redirected to Easebuzz's secure payment gateway.</span></>}
                     {method === "email" && <><Send size={16} color={getMethodColor()} /><span style={{ fontFamily: "var(--f-body)", fontSize: "0.82rem", color: "#555" }}>A secure link will be sent to <strong>{user.email}</strong> and WhatsApp.</span></>}
-                    {method === "cash" && <><Banknote size={16} color={getMethodColor()} /><span style={{ fontFamily: "var(--f-body)", fontSize: "0.82rem", color: "#555" }}>Enter the <strong>donor's details</strong> in the popup to record a cash donation.</span></>}
+                    {method === "cash" && <><Banknote size={16} color={getMethodColor()} /><span style={{ fontFamily: "var(--f-body)", fontSize: "0.82rem", color: "#555" }}>Enter the <strong>donor's details</strong> in the popup to record a direct donation.</span></>}
                   </motion.div>
                   <form onSubmit={handleSubmit}>
                     <AmountPicker amount={amount} setAmount={setAmount} />
@@ -138,7 +147,7 @@ export default function Registration() {
                       {loading ? <Loader2 size={20} style={{ animation: "spin 1s linear infinite" }} /> : (<>
                         {method === "website" && <><Heart size={18} style={{ fill: "white" }} />Proceed to Pay {amount ? `₹${parseFloat(amount).toLocaleString()}` : ""}</>}
                         {method === "email" && <><Send size={18} />Send Payment Link {amount ? `for ₹${parseFloat(amount).toLocaleString()}` : ""}</>}
-                        {method === "cash" && <><Banknote size={18} />Register Cash Donation {amount ? `of ₹${parseFloat(amount).toLocaleString()}` : ""}</>}
+                        {method === "cash" && <><Banknote size={18} />Register Direct Donation {amount ? `of ₹${parseFloat(amount).toLocaleString()}` : ""}</>}
                       </>)}
                     </motion.button>
                   </form>
@@ -223,7 +232,7 @@ export default function Registration() {
                     <Banknote size={22} color="#10B981" />
                   </div>
                   <div>
-                    <h3 style={{ fontFamily: "var(--f-display)", fontSize: "1.15rem", fontWeight: 700, color: "var(--c-bark)", margin: 0 }}>Cash Donation</h3>
+                    <h3 style={{ fontFamily: "var(--f-display)", fontSize: "1.15rem", fontWeight: 700, color: "var(--c-bark)", margin: 0 }}>Direct Donation</h3>
                     <p style={{ fontFamily: "var(--f-body)", fontSize: "0.74rem", color: "var(--c-bark-muted)", margin: 0 }}>Enter the donor's details below</p>
                   </div>
                 </div>
@@ -237,12 +246,15 @@ export default function Registration() {
                 e.preventDefault(); setCashError("");
                 if (!cashDonor.name.trim()) { setCashError("Donor name is required"); return; }
                 if (!/^[0-9]{10}$/.test(cashDonor.phone)) { setCashError("Enter a valid 10-digit phone number"); return; }
+                const trimmedEmail = cashDonor.email.trim();
+                if (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) { setCashError("Email is required and must be valid"); return; }
                 const amt = parseFloat(cashDonor.amount);
                 if (!amt || amt < 1) { setCashError("Enter a valid amount (min ₹1)"); return; }
+                if (paymentMode === "Cash" && amt > 2000) { setCashError("Cash payment amount cannot exceed ₹2,000."); return; }
                 if (amt > 200000) { setCashError("Maximum donation is ₹2,00,000"); return; }
                 setCashLoading(true);
                 try {
-                  const payload = { name: cashDonor.name.trim(), phoneNumber: cashDonor.phone, email: cashDonor.email.trim(), amount: amt };
+                  const payload = { name: cashDonor.name.trim(), phoneNumber: cashDonor.phone, email: trimmedEmail, aadhaarNumber: cashDonor.aadhaarNumber, panNumber: cashDonor.panNumber.toUpperCase(), address: cashDonor.address.trim(), amount: amt, paymentMethod: paymentMode };
                   const res = await submitCashPayment(payload);
                   if (res.success) {
                     setCashModal(false);
@@ -253,6 +265,29 @@ export default function Registration() {
                   setCashError(data?.message || (typeof data === "string" ? data : null) || err.message || "Something went wrong.");
                 } finally { setCashLoading(false); }
               }}>
+                <div style={{ marginBottom: 12 }}>
+                  <label style={{ fontFamily: "var(--f-body)", fontSize: "0.72rem", fontWeight: 600, color: "var(--c-bark-muted)", letterSpacing: "0.06em", textTransform: "uppercase", marginBottom: 5, display: "block" }}>Payment Mode *</label>
+                  <select
+                    value={paymentMode}
+                    onChange={(e) => {
+                      const nextMode = e.target.value;
+                      setPaymentMode(nextMode);
+                      setCashDonor((prev) => ({
+                        ...prev,
+                        amount: nextMode === "Cash" ? clampCashAmount(prev.amount || "") : prev.amount,
+                      }));
+                      if (nextMode === "Cash") setCashError("");
+                      else setCashError("");
+                    }}
+                    required
+                    style={{ width: "100%", padding: "11px 14px", fontFamily: "var(--f-body)", fontSize: "0.9rem", fontWeight: 500, color: "#111", background: "#FAFAF8", border: "1.5px solid rgba(0,0,0,0.08)", borderRadius: 11, outline: "none", boxSizing: "border-box" }}
+                  >
+                    <option value="UPI">UPI</option>
+                    <option value="Cash">Cash</option>
+                    <option value="Credit Card">Credit Card</option>
+                    <option value="Debit Card">Debit Card</option>
+                  </select>
+                </div>
                 {/* Name + Phone — side by side */}
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 12 }}>
                   <div>
@@ -275,10 +310,10 @@ export default function Registration() {
                 {/* Email + Amount — side by side */}
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 16 }}>
                   <div>
-                    <label style={{ fontFamily: "var(--f-body)", fontSize: "0.72rem", fontWeight: 600, color: "var(--c-bark-muted)", letterSpacing: "0.06em", textTransform: "uppercase", marginBottom: 5, display: "block" }}>Email</label>
+                    <label style={{ fontFamily: "var(--f-body)", fontSize: "0.72rem", fontWeight: 600, color: "var(--c-bark-muted)", letterSpacing: "0.06em", textTransform: "uppercase", marginBottom: 5, display: "block" }}>Email *</label>
                     <div style={{ position: "relative" }}>
                       <Mail size={15} style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)", color: "#10B981", opacity: 0.6 }} />
-                      <input value={cashDonor.email} onChange={e => setCashDonor({ ...cashDonor, email: e.target.value })} placeholder="Optional" type="email"
+                      <input value={cashDonor.email} onChange={e => setCashDonor({ ...cashDonor, email: e.target.value })} placeholder="Enter email" type="email" required
                         style={{ width: "100%", padding: "11px 14px 11px 38px", fontFamily: "var(--f-body)", fontSize: "0.9rem", fontWeight: 500, color: "#111", background: "#FAFAF8", border: "1.5px solid rgba(0,0,0,0.08)", borderRadius: 11, outline: "none", boxSizing: "border-box" }} />
                     </div>
                   </div>
@@ -286,17 +321,63 @@ export default function Registration() {
                     <label style={{ fontFamily: "var(--f-body)", fontSize: "0.72rem", fontWeight: 600, color: "var(--c-bark-muted)", letterSpacing: "0.06em", textTransform: "uppercase", marginBottom: 5, display: "block" }}>Amount *</label>
                     <div style={{ position: "relative" }}>
                       <span style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)", fontFamily: "var(--f-number)", fontSize: "0.95rem", fontWeight: 700, color: "#10B981", opacity: 0.7 }}>₹</span>
-                      <input value={cashDonor.amount} onChange={e => setCashDonor({ ...cashDonor, amount: e.target.value })} required placeholder="Amount" type="number" min="1" max="200000"
-                        style={{ width: "100%", padding: "11px 14px 11px 34px", fontFamily: "var(--f-number)", fontSize: "1rem", fontWeight: 600, color: "#111", background: "#FAFAF8", border: "1.5px solid rgba(0,0,0,0.08)", borderRadius: 11, outline: "none", boxSizing: "border-box" }} />
+                      <input
+                        value={cashDonor.amount}
+                        onChange={(e) => {
+                          const raw = e.target.value;
+                          if (paymentMode === "Cash") {
+                            const limited = clampCashAmount(raw);
+                            if (raw !== "" && Number(raw) > 2000) {
+                              setCashError("Cash payment amount cannot exceed ₹2,000.");
+                              setCashDonor({ ...cashDonor, amount: limited });
+                              return;
+                            }
+                            setCashError("");
+                            setCashDonor({ ...cashDonor, amount: limited });
+                            return;
+                          }
+                          setCashError("");
+                          setCashDonor({ ...cashDonor, amount: raw });
+                        }}
+                        required
+                        placeholder="Amount"
+                        type="number"
+                        min="1"
+                        max={paymentMode === "Cash" ? "2000" : "200000"}
+                        style={{ width: "100%", padding: "11px 14px 11px 34px", fontFamily: "var(--f-number)", fontSize: "1rem", fontWeight: 600, color: "#111", background: "#FAFAF8", border: "1.5px solid rgba(0,0,0,0.08)", borderRadius: 11, outline: "none", boxSizing: "border-box" }}
+                      />
                     </div>
                   </div>
+                </div>
+                <div style={{ marginBottom: 16 }}>
+                  {/* Optional tax identity details */}
+                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 12 }}>
+                    <div>
+                      <label style={{ fontFamily: "var(--f-body)", fontSize: "0.72rem", fontWeight: 600, color: "var(--c-bark-muted)", letterSpacing: "0.06em", textTransform: "uppercase", marginBottom: 5, display: "block" }}>Aadhaar Card</label>
+                      <input value={cashDonor.aadhaarNumber} onChange={e => setCashDonor({ ...cashDonor, aadhaarNumber: e.target.value.replace(/\D/g, "").slice(0, 12) })} placeholder="12-digit Aadhaar" inputMode="numeric" maxLength={12}
+                        style={{ width: "100%", padding: "11px 14px", fontFamily: "var(--f-body)", fontSize: "0.9rem", fontWeight: 500, color: "#111", background: "#FAFAF8", border: "1.5px solid rgba(0,0,0,0.08)", borderRadius: 11, outline: "none", boxSizing: "border-box" }} />
+                    </div>
+                    <div>
+                      <label style={{ fontFamily: "var(--f-body)", fontSize: "0.72rem", fontWeight: 600, color: "var(--c-bark-muted)", letterSpacing: "0.06em", textTransform: "uppercase", marginBottom: 5, display: "block" }}>PAN Card</label>
+                      <input value={cashDonor.panNumber} onChange={e => setCashDonor({ ...cashDonor, panNumber: e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 10) })} placeholder="e.g. ABCDE1234F" maxLength={10}
+                        style={{ width: "100%", padding: "11px 14px", fontFamily: "var(--f-body)", fontSize: "0.9rem", fontWeight: 500, color: "#111", background: "#FAFAF8", border: "1.5px solid rgba(0,0,0,0.08)", borderRadius: 11, outline: "none", boxSizing: "border-box" }} />
+                    </div>
+                  </div>
+                  <label style={{ fontFamily: "var(--f-body)", fontSize: "0.72rem", fontWeight: 600, color: "var(--c-bark-muted)", letterSpacing: "0.06em", textTransform: "uppercase", marginBottom: 5, display: "block" }}>Address</label>
+                  <textarea
+                    value={cashDonor.address}
+                    onChange={e => setCashDonor({ ...cashDonor, address: e.target.value })}
+                    placeholder="Optional address"
+                    rows={3}
+                    style={{ width: "100%", resize: "vertical", padding: "11px 14px", fontFamily: "var(--f-body)", fontSize: "0.9rem", fontWeight: 500, color: "#111", background: "#FAFAF8", border: "1.5px solid rgba(0,0,0,0.08)", borderRadius: 11, outline: "none", boxSizing: "border-box" }}
+                  />
                 </div>
                 {/* Error */}
                 {cashError && <div style={{ background: "#FEF2F2", border: "1px solid #FECACA", borderRadius: 10, padding: "9px 14px", marginBottom: 12 }}><p style={{ fontFamily: "var(--f-body)", fontSize: "0.82rem", color: "#DC2626", margin: 0 }}>{cashError}</p></div>}
                 {/* Submit */}
                 <motion.button type="submit" disabled={cashLoading} whileHover={{ scale: 1.02, y: -1 }} whileTap={{ scale: 0.98 }}
                   style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontFamily: "var(--f-body)", fontWeight: 700, fontSize: "0.95rem", color: "white", background: "linear-gradient(135deg, #10B981, #059669)", padding: "14px", borderRadius: 13, border: "none", cursor: cashLoading ? "wait" : "pointer", boxShadow: "0 4px 16px rgba(16,185,129,0.35)", opacity: cashLoading ? 0.7 : 1 }}>
-                  {cashLoading ? <Loader2 size={20} style={{ animation: "spin 1s linear infinite" }} /> : <><Banknote size={18} /> Record Cash Donation{cashDonor.amount ? ` of ₹${parseFloat(cashDonor.amount).toLocaleString()}` : ""}</>}
+                  {cashLoading ? <Loader2 size={20} style={{ animation: "spin 1s linear infinite" }} /> : <><Banknote size={18} /> Record Direct Donation{cashDonor.amount ? ` of ₹${parseFloat(cashDonor.amount).toLocaleString()}` : ""}</>}
                 </motion.button>
               </form>
               <p style={{ fontFamily: "var(--f-body)", fontSize: "0.7rem", color: "var(--c-bark-muted)", textAlign: "center", marginTop: 12, marginBottom: 0 }}>Saved under the donor's name, not the admin's.</p>

@@ -10,10 +10,12 @@ import { Link } from "react-router-dom";
 
 /* ── HERO IMAGES ── */
 const HERO_IMAGES = [
+  "/hero/hero5.jpeg",
+  "/hero/hero6.jpeg",
   "/hero/hero1.jpg",
   "/hero/hero2.jpg",
   "/hero/hero3.jpg",
-  "/hero/hero4.jpg",
+  "/hero/hero4.jpg"
 ];
 
 /* ── DATA ── */

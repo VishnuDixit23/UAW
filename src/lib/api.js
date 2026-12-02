@@ -3,8 +3,8 @@ import Cookies from 'js-cookie';
 
 // In development: empty string (Vite proxy handles it)
 // In production: points to the deployed Spring Boot backend
-const API_BASE = import.meta.env.VITE_API_BASE_URL || '';
-
+//const API_BASE = import.meta.env.VITE_API_BASE_URL || '';
+const API_BASE = "/api";
 const api = axios.create({
   baseURL: API_BASE,
   withCredentials: true, // 👈 Sends cookies (JWT + XSRF) with every request
@@ -67,7 +67,7 @@ export const checkTransactionStatus = async (transactionId) => {
 };
 
 export const submitCashPayment = async (paymentData) => {
-  const response = await api.post('/payment/donation/onCashPayment', paymentData);
+  const response = await api.post('/payment/donation/directPayment', paymentData);
   return response.data;
 };
 
