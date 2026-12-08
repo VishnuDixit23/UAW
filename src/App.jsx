@@ -44,6 +44,7 @@ function App() {
         <Route path="/ourwork"         element={<OurWork />} />
         <Route path="/ourwork/:id"     element={<ProgrammeDetail />} />
         <Route path="/registration"    element={<Registration />} />
+        <Route path="/donate"          element={<Registration />} />
         <Route path="/team"            element={<Team />} />
         <Route path="/faqs"            element={<Faqs />} />
         <Route path="/gallery"         element={<Gallery />} />
