@@ -24,8 +24,8 @@ const initiatives = [
   {
     id: "cow-feeding",
     title: "Cow Feeding Program",
-    tagline: "Nourished 20,000+ Street Cows",
-    description: "Our largest ongoing initiative we have fed more than 20,000 street cows across the city . Our dedicated volunteers prepare and distribute nutritious fodder to these gentle animals who often go hungry on busy roads. Caring for these sacred beings is not just an act of kindness — it's a responsibility we all share.",
+    tagline: "Nourished 35,000+ Street Cows",
+    description: "Our largest ongoing initiative we have fed more than 35,000 street cows across the city . Our dedicated volunteers prepare and distribute nutritious fodder to these gentle animals who often go hungry on busy roads. Caring for these sacred beings is not just an act of kindness — it's a responsibility we all share.",
     highlights: [
       "Daily feeding drives across multiple city zones",
       "Offering fresh fodder and jaggery to street cows",
@@ -33,13 +33,13 @@ const initiatives = [
       "Community awareness about cow welfare",
     ],
     image: "/initiatives/cow-feeding-new.jpeg",
-    stat: "20,000+", statLabel: "Cows Fed",
+    stat: "35,000+", statLabel: "Cows Fed",
     accent: "#C8801A", accentLight: "#FFF8ED",
   },
   {
     id: "dog-safety",
     title: "Dog Safety & Radium Collars",
-    tagline: "Protecting Street Dogs",
+    tagline: "Caring for 7,000+ Street Dogs",
     description: "Street dogs face grave danger from speeding vehicles, especially at night. Our Radium Collar Belt initiative has provided stray dogs with reflective, glowing collars that make them visible to drivers after dark. This simple yet life-saving measure has significantly reduced nighttime road accidents involving animals.",
     highlights: [
       "Reflective radium collar belts for nighttime visibility",
@@ -48,14 +48,14 @@ const initiatives = [
       "Ensuring they have access to clean water",
     ],
     image: "/initiatives/dog-safety-new.jpeg",
-    stat: "5,000+", statLabel: "Dogs Cared For",
+    stat: "7,000+", statLabel: "Dogs Cared",
     accent: "#1B5E3B", accentLight: "#EDFAF3",
   },
   {
     id: "girls-hygiene",
     title: "Girls' Hygiene Pad Distribution",
-    tagline: "Empowering 1,200+ Girls in Slum Areas",
-    description: "Menstrual hygiene remains a taboo in many underprivileged communities. This stigma forces young girls and women to use unsafe alternatives or miss school. We have distributed sanitary hygiene pads to more than 1,200 girls in slum areas, along with awareness and education on menstrual health. Every girl deserves to feel comfortable, confident, and cared for during her cycle.",
+    tagline: "Empowering 3,000+ Girls in Slum Areas",
+    description: "Menstrual hygiene remains a taboo in many underprivileged communities. This stigma forces young girls and women to use unsafe alternatives or miss school. We have distributed sanitary hygiene pads to more than 3,000 girls in slum areas, along with awareness and education on menstrual health. Every girl deserves to feel comfortable, confident, and cared for during her cycle.",
     highlights: [
       "Sanitary pad distribution in slum communities",
       "Menstrual hygiene awareness workshops",
@@ -63,7 +63,7 @@ const initiatives = [
       "Partnering with local health volunteers",
     ],
     image: "/programmes/hygiene-cover.jpg",
-    stat: "1,200+", statLabel: "Girls Supported",
+    stat: "3,000+", statLabel: "Girls Helped",
     accent: "#9D174D", accentLight: "#FFF0F5",
   },
   {

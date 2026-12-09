@@ -13,7 +13,7 @@ const GALLERY_CATEGORIES = [
   {
     id: "cow-feeding",
     title: "Cow Feeding",
-    description: "Our teams feed 20,000+ street cows across Rajasthan with nutrition drives, ensuring no sacred animal goes hungry.",
+    description: "Our teams feed 35,000+ street cows across Rajasthan with nutrition drives, ensuring no sacred animal goes hungry.",
     icon: "🐄",
     date: "Ongoing since 2026",
     coverImage: "/gallery/cow-feeding/cow1.jpg",
@@ -47,7 +47,7 @@ const GALLERY_CATEGORIES = [
   {
     id: "dog-care",
     title: "Dog Care & Radium Collars",
-    description: "Caring for 5,000+ stray dogs and fitting them with glow-in-the-dark radium collar belts to save them from road accidents.",
+    description: "Caring for 7,000+ stray dogs and fitting them with glow-in-the-dark radium collar belts to save them from road accidents.",
     icon: "🐕",
     date: "Active",
     coverImage: "/gallery/dog-care/dog1.jpeg",
@@ -60,7 +60,7 @@ const GALLERY_CATEGORIES = [
   {
     id: "girls-hygiene",
     title: "Girls' Hygiene Drive",
-    description: "Distributing sanitary hygiene pads to girls in slum areas — giving them dignity, health and confidence every month.",
+    description: "Distributing sanitary hygiene pads to 3,000+ girls in slum areas — giving them dignity, health and confidence every month.",
     icon: "💜",
     date: "Active",
     coverImage: "/gallery/girls-hygiene/gh1.jpeg",
@@ -85,7 +85,7 @@ const GALLERY_CATEGORIES = [
   {
     id: "mid-day-meal",
     title: "Mid-Day Meal Program (Human Feeding Initiative)",
-    description: "A humanitarian initiative focused on addressing hunger and malnutrition among underprivileged communities by providing fresh, hygienic, and nutritious meals.",
+    description: "A humanitarian initiative focused on addressing hunger and malnutrition among underprivileged communities by serving 12,000+ fresh, hygienic, and nutritious meals.",
     icon: "🍛",
     date: "Active",
     coverImage: "/gallery/mid-day-meal/mid1.png",
@@ -98,18 +98,6 @@ const GALLERY_CATEGORIES = [
       { src: "/gallery/mid-day-meal/mid6.png", caption: "\"Midday meals, endless possibilities — because no child should learn hungry. ✨📖\"" },
       { src: "/gallery/mid-day-meal/mid7.png", caption: "\"Spreading kindness through every serving and every smile. ❤️🥄\"" },
       { src: "/gallery/mid-day-meal/mid8.png", caption: "\"Feeding children, empowering communities, building a better future. 🌍🍲\"" }
-    ],
-  },
-  {
-    id: "plantation",
-    title: "Environment & Plantation",
-    description: "Plantation drives to combat climate change, deforestation and pollution — building greener, healthier communities.",
-    icon: "🌳",
-    date: "Active",
-    coverImage: "/gallery/plantation/plt1.jpeg",
-    images: [
-      { src: "/gallery/plantation/plt1.jpeg", caption: "“Today we planted a sapling, tomorrow it will grow into hope. Small actions today create a greener, healthier future for all.” 🌱🌍💚" },
-      { src: "/gallery/plantation/plt2.mp4", caption: "\"Message from team\"" }
     ],
   },
   {

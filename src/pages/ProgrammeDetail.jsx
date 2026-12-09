@@ -9,10 +9,10 @@ import Footer from "../components/Footer";
 const PROGRAMME_DATA = {
   "cow-feeding": {
     title: "Cow Feeding",
-    tagline: "Nourished 20,000+ Street Cows",
+    tagline: "Nourished 35,000+ Street Cows",
     icon: "🐄",
     heroImg: "/programmes/feeding.jpeg",
-    description: "Our largest ongoing initiative, we have fed more than 20,000 street cows across the city. Our dedicated volunteers prepare and distribute nutritious fodder to these gentle animals who often go hungry on busy roads. Caring for these sacred beings is not just an act of kindness — it's a responsibility we all share.",
+    description: "Our largest ongoing initiative, we have fed more than 35,000 street cows across the city. Our dedicated volunteers prepare and distribute nutritious fodder to these gentle animals who often go hungry on busy roads. Caring for these sacred beings is not just an act of kindness — it's a responsibility we all share.",
     points: [
       "Daily feeding drives across multiple city zones",
       "Offering fresh fodder and jaggery to street cows",
@@ -22,7 +22,7 @@ const PROGRAMME_DATA = {
   },
   "dog-care": {
     title: "Dog Care & Radium Collars",
-    tagline: "Protecting 5,000+ Street Dogs",
+    tagline: "Caring for 7,000+ Street Dogs",
     icon: "🐕",
     heroImg: "/programmes/dog-care-new.jpg",
     description: "Street dogs face grave danger from speeding vehicles, especially at night. Our Radium Collar Belt initiative has provided stray dogs with reflective, glowing collars that make them visible to drivers after dark. This simple yet life-saving measure has significantly reduced nighttime road accidents involving animals.",
@@ -35,10 +35,10 @@ const PROGRAMME_DATA = {
   },
   "girls-hygiene": {
     title: "Girls' Hygiene Drive",
-    tagline: "Empowering 1,200+ Girls in Slum Areas",
+    tagline: "Empowering 3,000+ Girls in Slum Areas",
     icon: "💜",
     heroImg: "/programmes/hygiene-cover.jpg",
-    description: "Menstrual hygiene remains a taboo in many underprivileged communities, forcing girls to use unsafe alternatives or miss school. Our team has distributed hygiene pads to more than 1,200 girls in slum areas, along with awareness workshops on menstrual health — because every girl deserves to feel confident and cared for.",
+    description: "Menstrual hygiene remains a taboo in many underprivileged communities, forcing girls to use unsafe alternatives or miss school. Our team has distributed hygiene pads to more than 3,000 girls in slum areas, along with awareness workshops on menstrual health — because every girl deserves to feel confident and cared for.",
     points: [
       "Sanitary pad distribution in slum communities",
       "Menstrual hygiene awareness workshops",
@@ -61,7 +61,7 @@ const PROGRAMME_DATA = {
 //   },
   "mid-day-meal": {
     title: "Mid-Day Meal Program",
-    tagline: "Nourishing Underprivileged Communities",
+    tagline: "12,000+ Mid-Day Meals Served to Underprivileged Communities",
     icon: "🍛",
     heroImg: "/gallery/mid-day-meal/mid1.png",
     description: "The Mid-Day Meal Program by United for Animal Welfare is a humanitarian initiative focused on addressing hunger and malnutrition among underprivileged communities. We provide fresh, hygienic, and nutritious meals daily to daily wage workers, homeless individuals, slum communities, and children from economically weaker backgrounds, particularly in regions like Rajasthan where food insecurity remains a significant challenge.",
@@ -71,18 +71,6 @@ const PROGRAMME_DATA = {
       "Supporting the health and development of children",
       "Reducing malnutrition in low-income communities",
       "Promoting dignity through access to food"
-    ]
-  },
-  "plantation": {
-    title: "Environment & Plantation",
-    tagline: "Planting for a Greener Tomorrow",
-    icon: "🌳",
-    heroImg: "/programmes/environment-new.jpg",
-    description: "Climate change and deforestation are pressing issues. Our plantation drives focus on planting native, shade-giving and fruit-bearing trees across urban areas. We don't just plant them, we ensure they are watered and protected until they are self-sustaining.",
-    points: [
-      "Native tree sapling plantation drives",
-      "Regular watering and maintenance by volunteers",
-      "Community awareness on environmental conservation",
     ]
   },
   "youth-kickstart": {

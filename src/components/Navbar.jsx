@@ -18,7 +18,6 @@ const WORK = [
   { to:"/ourwork/dog-care", label:"🐕 Dog Care & Radium Collars" },
   { to:"/ourwork/girls-hygiene", label:"💜 Girls' Hygiene" },
   { to:"/ourwork/education", label:"📚 Education" },
-  { to:"/ourwork/plantation", label:"🌳 Environment & Plantation" },
   { to:"/ourwork/youth-kickstart", label:"⚽ Youth Kickstart Programme" },
   { to:"/ourwork/bird-feeding", label:"🐦 Bird Feeding" },
 ];
