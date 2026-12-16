@@ -18,14 +18,41 @@ const WORK = [
   { to:"/ourwork/dog-care", label:"🐕 Dog Care & Radium Collars" },
   { to:"/ourwork/girls-hygiene", label:"💜 Girls' Hygiene" },
   { to:"/ourwork/education", label:"📚 Education" },
-  { to:"/ourwork/youth-kickstart", label:"⚽ Youth Kickstart Programme" },
+  { to:"/ourwork/youth-kickstart", label:"⚽ Youth Kickstart Programme", subKey: "youth" },
+  { to:"/ourwork/womens-league", label:"🏆 Women's Football League", subKey: "women" },
   { to:"/ourwork/bird-feeding", label:"🐦 Bird Feeding" },
+  { to:"/ourwork/nepal", label:"🌊 Nepal Flood Relief" },
 ];
 
+const SUBLINK_GROUPS = {
+  youth: {
+    heading: "Men's Team · JCFC",
+    items: [
+      { to: "/ourwork/youth-kickstart", label: "⚽ Overview & Men's Team" },
+      { to: "/ourwork/youth-kickstart?tab=a-division", label: "🥈 R-League A Division (2025–26)" },
+      { to: "/ourwork/youth-kickstart?tab=b-division", label: "🏆 R-League B Division Champions" },
+      { to: "/ourwork/youth-kickstart?tab=dausa", label: "🥇 Dausa Tournament Champions" },
+      { to: "/ourwork/youth-kickstart?tab=kit", label: "👕 Kit & Player Costing (₹3,000)" },
+      { to: "/gallery?category=youth-kickstart", label: "📸 JCFC Men's Gallery" },
+    ],
+  },
+  women: {
+    heading: "Women's Team · JCFC",
+    items: [
+      { to: "/ourwork/womens-league", label: "🏆 Overview & Season Report" },
+      { to: "/ourwork/womens-league?tab=overview", label: "📊 Match Results & Opening Day" },
+      { to: "/ourwork/womens-league?tab=photos", label: "📸 Women's Team Photos" },
+      { to: "/gallery?category=womens-league", label: "🖼️ Full Women's League Gallery" },
+    ],
+  },
+};
+
 export default function Navbar() {
-  const [open, setOpen]     = useState(false);
-  const [drop, setDrop]     = useState(false);
-  const [mWork, setMWork]   = useState(false);
+  const [open, setOpen]             = useState(false);
+  const [drop, setDrop]             = useState(false);
+  const [activeSub, setActiveSub]   = useState(null);
+  const [mWork, setMWork]           = useState(false);
+  const [mActiveSub, setMActiveSub] = useState(null);
   const [solid, setSolid]   = useState(false);
   const [hide, setHide]     = useState(false);
   const prevY               = useRef(0);
@@ -107,7 +134,7 @@ export default function Navbar() {
             {/* Our Work Dropdown */}
             <div style={{ position: "relative" }}
               onMouseEnter={() => { clearTimeout(dropTimer.current); setDrop(true); }}
-              onMouseLeave={() => { dropTimer.current = setTimeout(() => setDrop(false), 160); }}>
+              onMouseLeave={() => { dropTimer.current = setTimeout(() => { setDrop(false); setActiveSub(null); }, 180); }}>
               <button style={{ ...navLinkStyle(workActive), border: "none", cursor: "pointer", display: "flex", alignItems: "center", gap: 6 }}>
                 Our Work
                 <ChevronDown style={{ width: 14, height: 14, transition: "transform 0.25s", transform: drop ? "rotate(180deg)" : "none", flexShrink: 0 }} />
@@ -119,10 +146,44 @@ export default function Navbar() {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: -8, scale: 0.97 }}
                     transition={{ duration: 0.16, ease: "easeOut" }}
-                    style={{ position: "absolute", left: 0, top: "100%", paddingTop: 8, zIndex: 100, minWidth: 230 }}>
+                    style={{ position: "absolute", left: 0, top: "100%", paddingTop: 8, zIndex: 100, minWidth: 270 }}>
                     <div style={{ background: "white", borderRadius: 16, boxShadow: "0 12px 40px rgba(0,0,0,0.12)", border: "1px solid #E5E7EB", overflow: "hidden" }}>
-                      {WORK.map(l => (
-                        <Link key={l.to} to={l.to} onClick={() => setDrop(false)}
+                      {WORK.map(l => l.subKey ? (
+                        <div key={l.to}>
+                          <button
+                            type="button"
+                            onClick={() => setActiveSub(prev => (prev === l.subKey ? null : l.subKey))}
+                            style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, padding: "12px 20px", fontFamily: "var(--f-body)", fontSize: "0.9rem", fontWeight: active(l.to) || activeSub === l.subKey ? 600 : 500, color: active(l.to) || activeSub === l.subKey ? "#F3842C" : "#4B5563", background: active(l.to) || activeSub === l.subKey ? "#FFF4EB" : "transparent", border: "none", cursor: "pointer", textAlign: "left", transition: "all 0.18s" }}
+                            onMouseEnter={e => { e.currentTarget.style.background = "#FFF4EB"; e.currentTarget.style.color = "#F3842C"; }}
+                            onMouseLeave={e => { e.currentTarget.style.background = active(l.to) || activeSub === l.subKey ? "#FFF4EB" : "transparent"; e.currentTarget.style.color = active(l.to) || activeSub === l.subKey ? "#F3842C" : "#4B5563"; }}>
+                            <span>{l.label}</span>
+                            <ChevronDown style={{ width: 14, height: 14, transition: "transform 0.2s", transform: activeSub === l.subKey ? "rotate(180deg)" : "none", flexShrink: 0 }} />
+                          </button>
+                          <AnimatePresence>
+                            {activeSub === l.subKey && (
+                              <motion.div
+                                initial={{ height: 0, opacity: 0 }}
+                                animate={{ height: "auto", opacity: 1 }}
+                                exit={{ height: 0, opacity: 0 }}
+                                transition={{ duration: 0.18 }}
+                                style={{ overflow: "hidden", background: "#FFFBF7", borderTop: "1px solid rgba(243,132,44,0.14)", borderBottom: "1px solid rgba(243,132,44,0.14)" }}>
+                                <p style={{ fontFamily: "var(--f-body)", fontSize: "0.66rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#E67E22", padding: "8px 20px 4px", margin: 0 }}>
+                                  {SUBLINK_GROUPS[l.subKey].heading}
+                                </p>
+                                {SUBLINK_GROUPS[l.subKey].items.map(sub => (
+                                  <Link key={sub.to} to={sub.to} onClick={() => { setDrop(false); setActiveSub(null); }}
+                                    style={{ display: "block", padding: "8px 20px 8px 28px", fontFamily: "var(--f-body)", fontSize: "0.82rem", fontWeight: 500, color: "#4B5563", textDecoration: "none", transition: "all 0.15s" }}
+                                    onMouseEnter={e => { e.currentTarget.style.background = "#FFF4EB"; e.currentTarget.style.color = "#F3842C"; }}
+                                    onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "#4B5563"; }}>
+                                    {sub.label}
+                                  </Link>
+                                ))}
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+                        </div>
+                      ) : (
+                        <Link key={l.to} to={l.to} onClick={() => { setDrop(false); setActiveSub(null); }}
                           style={{ display: "block", padding: "12px 20px", fontFamily: "var(--f-body)", fontSize: "0.9rem", fontWeight: 500, color: active(l.to) ? "#F3842C" : "#4B5563", background: active(l.to) ? "#FFF4EB" : "transparent", textDecoration: "none", transition: "all 0.18s" }}
                           onMouseEnter={e => { e.currentTarget.style.background = "#FFF4EB"; e.currentTarget.style.color = "#F3842C"; }}
                           onMouseLeave={e => { e.currentTarget.style.background = active(l.to) ? "#FFF4EB" : "transparent"; e.currentTarget.style.color = active(l.to) ? "#F3842C" : "#4B5563"; }}>
@@ -234,7 +295,29 @@ export default function Navbar() {
                     <AnimatePresence>
                       {mWork && (
                         <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} style={{ overflow: "hidden", paddingLeft: 16 }}>
-                          {WORK.map(l => (
+                          {WORK.map(l => l.subKey ? (
+                            <div key={l.to}>
+                              <button
+                                type="button"
+                                onClick={() => setMActiveSub(prev => (prev === l.subKey ? null : l.subKey))}
+                                style={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center", padding: "9px 16px", borderRadius: 9, fontFamily: "var(--f-body)", fontSize: "0.875rem", fontWeight: mActiveSub === l.subKey ? 600 : 400, color: mActiveSub === l.subKey ? "#F3842C" : "var(--c-bark-muted)", background: mActiveSub === l.subKey ? "#FFF4EB" : "transparent", border: "none", cursor: "pointer", textAlign: "left" }}>
+                                <span>{l.label}</span>
+                                <ChevronDown style={{ width: 13, height: 13, transition: "transform 0.2s", transform: mActiveSub === l.subKey ? "rotate(180deg)" : "none" }} />
+                              </button>
+                              <AnimatePresence>
+                                {mActiveSub === l.subKey && (
+                                  <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} style={{ overflow: "hidden", paddingLeft: 14, borderLeft: "2px solid rgba(243,132,44,0.22)", marginLeft: 12 }}>
+                                    {SUBLINK_GROUPS[l.subKey].items.map(sub => (
+                                      <Link key={sub.to} to={sub.to} onClick={() => { setOpen(false); setMActiveSub(null); }}
+                                        style={{ display: "block", padding: "7px 12px", borderRadius: 8, fontFamily: "var(--f-body)", fontSize: "0.8rem", color: "var(--c-bark-muted)", textDecoration: "none" }}>
+                                        {sub.label}
+                                      </Link>
+                                    ))}
+                                  </motion.div>
+                                )}
+                              </AnimatePresence>
+                            </div>
+                          ) : (
                             <Link key={l.to} to={l.to} onClick={() => setOpen(false)}
                               style={{ display: "block", padding: "9px 16px", borderRadius: 9, fontFamily: "var(--f-body)", fontSize: "0.875rem", color: "var(--c-bark-muted)", textDecoration: "none" }}>
                               {l.label}

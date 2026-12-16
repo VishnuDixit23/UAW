@@ -9,6 +9,66 @@ import Footer from "../components/Footer";
    GALLERY DATA — Add new event categories here
    Each category has: id, title, description, icon, coverImage, images[]
    ═══════════════════════════════════════════ */
+const midDayMealFile = (name) => `/gallery/mid-day-meal/${encodeURIComponent(name)}`;
+const nepalFile = (name) => `/gallery/nepal/${encodeURIComponent("iCloud Photos from Devdeep Gurjar")}/${encodeURIComponent(name)}`;
+
+const MID_DAY_MEAL_NEW_IMAGES = [
+  { file: "FullSizeRender.jpg", caption: "Sharing warm meals and smiles with children during the drive 🍛❤️" },
+  { file: "FullSizeRender-1.jpg", caption: "Serving fresh, nutritious meals to community members 🍲" },
+  { file: "FullSizeRender-2.jpg", caption: "Spreading care and nourishment across local neighborhoods 💛" },
+  { file: "FullSizeRender-3.jpg", caption: "Mid-day meal distribution bringing comfort and hope ✨" },
+  { file: "FullSizeRender-4.jpg", caption: "Volunteers serving fresh meals with warmth and respect 🤝" },
+  { file: "FullSizeRender-5.jpg", caption: "No one should sleep hungry — daily community feeding drive 🍛" },
+  { file: "426ad12a-41eb-46f1-a93b-b2e20fc77a23.jpg", caption: "Community meal service by United for Animal Welfare volunteers 🍲" },
+  { file: "6b448da3-4704-4b59-8f8e-e2bb8e720042.jpg", caption: "Distributing freshly prepared food packs to families in need ❤️" },
+  { file: "9e1d53d5-b141-4e3a-89f9-ea830a59e984.jpg", caption: "Reaching underprivileged communities with hygienic meals 🌱" },
+  { file: "ab451556-9db1-4aef-a58f-54cccb3a3322.jpg", caption: "Serving meals hand-to-hand with dignity and care 🤝🍛" },
+  { file: "c836cbcb-b43b-4c94-bfd1-33a46c2a6148.jpg", caption: "Every meal shared builds a healthier, stronger community ✨" },
+  { file: "fcd3292b-1c0f-4806-a330-a9de44a6cb0d.jpg", caption: "Bringing smiles through our Mid-Day Meal Program 😊🍲" },
+  { file: "photo-output.jpeg", caption: "On-ground meal distribution drive in action 🍛💛" },
+  { file: "IMG_6168.PNG", caption: "Moments from our Mid-Day Meal community outreach 📸" },
+  { file: "IMG_6169.PNG", caption: "Volunteers working together to serve nutritious meals ❤️" },
+  { file: "Collage.png", caption: "Highlights from our Mid-Day Meal drives 🍛✨" },
+  { file: "Aesthetic Photo Collage Family Instagram Post.png", caption: "Mid-Day Meal outreach collage 🍲" },
+  { file: "Brown & white family photo collage.png", caption: "Community feeding memories and moments 💛" },
+  { file: "Photo collage - ek frame.png", caption: "Sharing nourishment and hope across communities 🍛" },
+  { file: "Photo collage - ek frame-1.png", caption: "Mid-Day Meal distribution photo story 📖" },
+  { file: "Photo collage frame.png", caption: "Serving meals with compassion for every life ❤️" },
+  { file: "Photo collage frame-1.png", caption: "Community food distribution highlights 🍲" },
+  { file: "White and Grey Minimalist Photo Collage.png", caption: "Mid-Day Meal Program photo showcase ✨" },
+].map(({ file, caption }) => ({ src: midDayMealFile(file), caption }));
+
+const NEPAL_FLOOD_IMAGES = [
+  { file: "00f54df2-4769-4cfa-a014-cb4f9936657c.jpg", caption: "United for Animal Welfare team packing emergency relief kits for Nepal flood relief 🌊🤝" },
+  { file: "25336d93-e43e-4a89-813b-5124525b88e7.jpg", caption: "On-ground relief distribution for flood-affected families in Nepal 💛" },
+  { file: "420f4274-0822-43cd-8ba5-ae4ec743b600.jpg", caption: "Delivering essential food and emergency supplies during the Nepal flood relief mission 📦" },
+  { file: "4a832397-bb18-4ca6-961f-de580932bd3a.jpg", caption: "Volunteers reaching flood-hit areas in Nepal with urgent aid 🌊" },
+  { file: "51d6aeb9-6a62-4b72-af26-993910be9740.jpg", caption: "Supporting displaced communities with food, water, and care ❤️" },
+  { file: "688e839e-2d11-4e53-a875-dc845c79315c.jpg", caption: "Coordinating relief materials on the ground in Nepal 🤝" },
+  { file: "9c3772c4-95e5-47c2-97f0-cf09f2d0c181.jpg", caption: "Providing emergency rations and support to flood-affected residents 🍛" },
+  { file: "a7da8170-61f1-4457-8518-c7bfa540fd03.jpg", caption: "Team members standing with communities during the Nepal flood crisis 💛" },
+  { file: "c273aa56-76ea-4f1f-a051-e61bab5cb82d.jpg", caption: "Emergency relief outreach in flood-impacted regions of Nepal 🌊" },
+  { file: "dd09b6eb-ff6a-4a9f-b2eb-a3221a96054a.jpg", caption: "Bringing hope and essential aid to families affected by floods ✨" },
+  ...Array.from({ length: 27 }, (_, idx) => ({
+    file: idx === 0 ? "FullSizeRender.jpg" : `FullSizeRender-${idx}.jpg`,
+    caption: "Nepal Flood Relief Campaign — on-ground humanitarian aid and distribution 🌊🤝",
+  })),
+  { file: "Aesthetic Feminine Photo Camera Mockup Phone Frame Your Story.png", caption: "Nepal Flood Relief Campaign field story 📸" },
+  { file: "Beige Aesthetic Photo Collage Portrait Instagram Post.png", caption: "Moments from our Nepal Flood Relief mission 🌊" },
+  { file: "Beige Green Aesthetic Floral Fashion Moodboard Collage A4 Document.png", caption: "Nepal flood relief outreach highlights 💛" },
+  { file: "Black and White Elegant Vintage Stationery Paper Page Border.png", caption: "Relief efforts in flood-hit Nepal communities 🤝" },
+  { file: "Black and White Modern Fashion Photo Collage.png", caption: "Field snapshots from the Nepal Flood Relief drive 🌊" },
+  { file: "Black Minimalist Photo Frame Instagram Post.png", caption: "Standing together with Nepal during flood recovery ❤️" },
+  { file: "Brown and Beige Modern Fashion Photo Collage.png", caption: "Emergency aid and relief supply distribution collage 📦" },
+  { file: "Brown and Beige Watercolor Page Border A3 Landscape.png", caption: "Nepal Flood Relief Campaign impact summary 🌊" },
+  { file: "Brown and Black Vintage Ornamental Memo Document.png", caption: "On-ground support for families and animals in Nepal 🐾" },
+  { file: "Frame Baby Photo Canvas in Beige and Brown Minimalist Style.png", caption: "Caring for children and families in flood-affected areas 💛" },
+  { file: "Frame Baby Photo Canvas in Beige and Brown Minimalist Style-1.png", caption: "Spreading warmth and relief across flood-hit Nepal ✨" },
+  { file: "Pastel Modern Minimalist Photo Collage Moodboard A4 Document.png", caption: "Nepal Flood Relief Campaign photo moodboard 🌊" },
+  { file: "Three Photo Collage Family Canvas.png", caption: "Reaching every family in need during the Nepal relief drive 🤝" },
+  { file: "Untitled design.png", caption: "Nepal Flood Relief Campaign visual highlights ❤️" },
+  { file: "Untitled design-1.png", caption: "Community aid and flood relief mission in Nepal 🌊" },
+].map(({ file, caption }) => ({ src: nepalFile(file), caption }));
 const GALLERY_CATEGORIES = [
   {
     id: "cow-feeding",
@@ -23,7 +83,27 @@ const GALLERY_CATEGORIES = [
       { src: "/gallery/cow-feeding/cow3.jpg", caption: "Caring for a young calf living on the streets" },
       { src: "/gallery/cow-feeding/cow7.jpeg", caption: "🐄" },
       { src: "/gallery/cow-feeding/cow8.jpeg", caption: "🐮" },
-      { src: "/gallery/cow-feeding/cow9.jpeg", caption: "🤠" }
+      { src: "/gallery/cow-feeding/cow9.jpeg", caption: "🤠" },
+      { src: "/gallery/cow-feeding/cow10.jpg", caption: "Preparing fresh chopped green fodder for the daily cow feeding drive" },
+      { src: "/gallery/cow-feeding/cow11.jpg", caption: "Serving nutritious feed into shelter troughs" },
+      { src: "/gallery/cow-feeding/cow12.jpg", caption: "Volunteer feeding fresh green fodder to a cow" },
+      { src: "/gallery/cow-feeding/cow13.jpg", caption: "Feeding cows and caring for calves at the shelter" },
+      { src: "/gallery/cow-feeding/cow14.jpg", caption: "Herd of cows and volunteers checking on a rescued cow" },
+      { src: "/gallery/cow-feeding/cow15.jpg", caption: "United for Animal Welfare volunteer filling feed troughs" },
+      { src: "/gallery/cow-feeding/cow16.jpg", caption: "Hand-serving fresh green grass to cows and calves" },
+      { src: "/gallery/cow-feeding/cow17.jpg", caption: "Preparing fresh vegetables and green fodder for cows" },
+      { src: "/gallery/cow-feeding/cow18.jpg", caption: "Hand-feeding fresh greens to a gentle cow" },
+      { src: "/gallery/cow-feeding/cow19.jpg", caption: "Offering fresh green fodder to a young calf" },
+      { src: "/gallery/cow-feeding/cow20.jpg", caption: "Team members distributing green fodder across the shelter" },
+      { src: "/gallery/cow-feeding/cow21.jpg", caption: "Volunteer pouring fresh green fodder for a cow" },
+      { src: "/gallery/cow-feeding/cow22.jpg", caption: "Volunteers feeding grains, water, and green fodder to cows" },
+      { src: "/gallery/cow-feeding/cow23.jpg", caption: "Daily green fodder feeding drive across the shelter" },
+      { src: "/gallery/cow-feeding/cow24.jpg", caption: "Volunteers caring for and feeding cows at the shelter" },
+      { src: "/gallery/cow-feeding/cow25.jpg", caption: "Volunteers serving fresh green fodder to cows at the shelter" },
+      { src: "/gallery/cow-feeding/cow26.jpg", caption: "Offering drinking water and fresh fodder to cows in care" },
+      { src: "/gallery/cow-feeding/cow27.jpg", caption: "Team members feeding and comforting calves with fresh greens" },
+      { src: "/gallery/cow-feeding/cow28.jpg", caption: "Volunteers caring for young calves at the shelter" },
+      { src: "/gallery/cow-feeding/cow29.jpg", caption: "Preparing chopped green fodder and feeding cows at the gaushala" }
     ],
   },
   {
@@ -40,7 +120,25 @@ const GALLERY_CATEGORIES = [
       { src: "/gallery/youth-kickstart/yk4.jpg", caption: "Champions! The squad celebrates with the trophy after a winning campaign" },
       { src: "/gallery/youth-kickstart/yk5.jpg", caption: "Nutrition matters — players sharing a meal together at the hostel" },
       { src: "/gallery/youth-kickstart/yk9.jpeg", caption: "“From dreams to the field — where passion meets opportunity.”" },
-      { src: "/gallery/youth-kickstart/yk10.jpeg", caption: "“Stronger together — on and off the field.”" }
+      { src: "/gallery/youth-kickstart/yk10.jpeg", caption: "“Stronger together — on and off the field.”" },
+      { src: "/gallery/youth-kickstart/bdiv-trophy.jpg", caption: "Champions! JCFC with the R-League Senior Men's B Division 2025–26 winner's trophy 🏆" },
+      { src: "/gallery/youth-kickstart/bdiv-champions.jpg", caption: "Inaugural R-League B-Division 2025–26 Champions — 4 wins from 4, 21 goals scored ⚽" },
+      { src: "/gallery/youth-kickstart/bdiv-promoted.jpg", caption: "Promoted to R-League A-Division as unbeaten B-Division champions 🚀" },
+      { src: "/gallery/youth-kickstart/bdiv-opening-11-2.jpg", caption: "Opening day statement: JCFC 11–2 Red Stone City FC (Anuj 3, Harsh 3) 🔥" },
+      { src: "/gallery/youth-kickstart/bdiv-press.jpg", caption: "In the press: Jaipur City FC beats Red Stone 11–2 in R-League B Division 📰" },
+      { src: "/gallery/youth-kickstart/adiv-playing-xi.jpg", caption: "JCFC Playing XI — R-League Senior Men's A Division 2025–26 ⚽" },
+      { src: "/gallery/youth-kickstart/adiv-runner-up.jpg", caption: "Runner-up (2nd of 7 clubs) in Poornima R-League Senior Men's A-Division 2025–26 🥈" },
+      { src: "/gallery/youth-kickstart/adiv-celebration.jpg", caption: "Dressing-room celebration with #7 Anuj shirt — 'A win for Anuj Sharma' ❤️" },
+      { src: "/gallery/youth-kickstart/adiv-motm.jpg", caption: "Man of the Match presentation after the 6–0 win over Rihan Football Academy 🏅" },
+      { src: "/gallery/youth-kickstart/adiv-press.jpg", caption: "Hindi press clipping on JCFC's 5–0 opening victory over Jerthi FC 📰" },
+      { src: "/gallery/youth-kickstart/adiv-sponsors.jpg", caption: "JCFC Sponsors & Partners — R-League Senior Men's A-Division 2025–26 🤝" },
+      { src: "/gallery/youth-kickstart/dausa-playing-xi.jpg", caption: "JCFC Playing XI in pink ahead of kick-off at the Dausa All India Tournament ⚽" },
+      { src: "/gallery/youth-kickstart/dausa-anuj-mots.jpg", caption: "Anuj Sharma (#86) — Man of the Series after a hat-trick in the 4–1 final 🏆" },
+      { src: "/gallery/youth-kickstart/dausa-final-press.jpg", caption: "Press coverage: Jaipur City Club crowned champions in Dausa (4–1 vs Bandikui FC) 📰" },
+      { src: "/gallery/youth-kickstart/dausa-kickoff-press.jpg", caption: "Dainik Bhaskar preview of the 13th Shri Jai Bhawani Football Challenge Cup 2025 📰" },
+      { src: "/gallery/youth-kickstart/kit-pink.jpg", caption: "JCFC Official Home Pink Kit (United for Animal Welfare · Shivay Home Solutions) 👕" },
+      { src: "/gallery/youth-kickstart/kit-black.jpg", caption: "JCFC Official Away Black & Pink Kit 🖤" },
+      { src: "/gallery/youth-kickstart/kit-costing.jpg", caption: "JCFC 1 Player Kit & Equipment Costing Breakdown — ₹3,000 per player 📋" }
     ],
   },
   // Placeholder categories — will be populated later
@@ -54,7 +152,29 @@ const GALLERY_CATEGORIES = [
     images: [
       { src: "/gallery/dog-care/dog1.jpeg", caption: "“A small act of kindness can mean a full meal for someone who cannot ask for it. Together, we can make our streets a little more compassionate.” 🐾💛" },
       { src: "/gallery/dog-care/dog2.jpeg", caption: "“Hunger doesn’t speak—but it’s felt. One bowl at a time, we’re bringing comfort, care, and hope to those who need it most.” 🐶✨" },
-      { src: "/gallery/dog-care/dog3.jpeg", caption: "“Every life matters, no matter how small. Your support helps us turn moments like these into everyday realities.” 🐾❤️" }
+      { src: "/gallery/dog-care/dog3.jpeg", caption: "“Every life matters, no matter how small. Your support helps us turn moments like these into everyday realities.” 🐾❤️" },
+      { src: "/gallery/dog-care/FullSizeRender.jpg", caption: "Caring for and feeding community dogs on the ground 🐾" },
+      { src: "/gallery/dog-care/FullSizeRender-1.jpg", caption: "Evening feeding & care drive for street dogs 🐕" },
+      { src: "/gallery/dog-care/FullSizeRender-2.jpg", caption: "Nourishing stray dogs with fresh daily meals 💛" },
+      { src: "/gallery/dog-care/FullSizeRender-3.jpg", caption: "Protecting street dogs with care and compassion 🐾" },
+      { src: "/gallery/dog-care/FullSizeRender-4.jpg", caption: "Volunteers reaching out to dogs in need across the city 🐶" },
+      { src: "/gallery/dog-care/FullSizeRender-5.jpg", caption: "Every bowl brings comfort, warmth, and hope 🐾✨" },
+      { src: "/gallery/dog-care/FullSizeRender-6.jpg", caption: "Dedicated care and feeding support for stray dogs 🐕" },
+      { src: "/gallery/dog-care/FullSizeRender-7.jpg", caption: "Building a safer, kinder street for every dog ❤️" },
+      { src: "/gallery/dog-care/FullSizeRender-8.jpg", caption: "Hands-on care and nourishment for community dogs 🐾" },
+      { src: "/gallery/dog-care/FullSizeRender-9.jpg", caption: "Standing together for every stray dog's well-being 🐶💛" },
+      { src: "/gallery/dog-care/FullSizeRender-10.jpg", caption: "Daily feeding rounds bringing relief and trust 🐾" },
+      { src: "/gallery/dog-care/FullSizeRender-11.jpg", caption: "Compassion in action — caring for street dogs every day 🐕" },
+      { src: "/gallery/dog-care/FullSizeRender-12.jpg", caption: "Love, food, and safety for our four-legged friends 💛" },
+      { src: "/gallery/dog-care/FullSizeRender-13.jpg", caption: "Reaching every corner so no stray dog goes hungry 🐾" },
+      { src: "/gallery/dog-care/FullSizeRender-14.jpg", caption: "Moments of care and connection with rescued dogs 🐶❤️" },
+      { src: "/gallery/dog-care/Albescent%20White%20Colorful%20Soft%20Texture%20Background%20Rounded%20Rectangle%20Frame%20Mockup%20Photo%20Collage.png", caption: "Dog care & feeding highlights collage 🐾" },
+      { src: "/gallery/dog-care/Beige%20Minimalist%20Aesthetic%20Polaroid%20Frame%20Photo%20Collage%20Instagram%20Post.png", caption: "Snapshots from our dog care drives 🐕" },
+      { src: "/gallery/dog-care/Beige%20Minimalist%20Aesthetic%20Polaroid%20Frame%20Photo%20Collage%20Instagram%20Post-1.png", caption: "Memorable moments with our street dogs 💛" },
+      { src: "/gallery/dog-care/Beige%20Minimalist%20Aesthetic%20Polaroid%20Frame%20Photo%20Collage%20Instagram%20Post-2.png", caption: "Care, feeding, and safety initiatives 🐾" },
+      { src: "/gallery/dog-care/Black%20and%20White%20Modern%20Fashion%20Photo%20Collage.png", caption: "Street dog care & radium collar stories 🐶" },
+      { src: "/gallery/dog-care/Gray%20Minimalist%20Mood%20Photo%20Collage.png", caption: "Compassion on the streets — dog care gallery 🐾" },
+      { src: "/gallery/dog-care/White%20Colorful%20Soft%20Photo%20Grid%20Layout%20Mockup%20Frame%20Set%20Moodboard%20Photo%20Collage.png", caption: "Community dog welfare photo grid ❤️" }
     ],
   },
   {
@@ -70,7 +190,12 @@ const GALLERY_CATEGORIES = [
       { src: "/gallery/girls-hygiene/gh3.jpeg", caption: "“Not just essentials, but respect and compassion—delivered hand to hand.” 🤝💛" },
       { src: "/gallery/girls-hygiene/gh4.jpeg", caption: "“Every packet carries more than aid—it carries reassurance that someone cares.” 🌸📦" },
       { src: "/gallery/girls-hygiene/gh5.jpeg", caption: "“Hope grows where care is shared. Together, we’re building healthier, safer futures for every woman and child.” 🌱❤️" },
-      { src: "/gallery/girls-hygiene/gh6.mp4", caption: "“Dignity, health, and confidence — every girl deserves it.”" }
+      { src: "/gallery/girls-hygiene/gh6.mp4", caption: "“Dignity, health, and confidence — every girl deserves it.”" },
+      { src: "/gallery/girls-hygiene/5db3bf25-973e-45f3-b8b7-84433f5d3511.jpg", caption: "Sanitary hygiene kit distribution and awareness drive 💜" },
+      { src: "/gallery/girls-hygiene/922e6652-c84e-47f6-9e69-3ebcec0373f4.jpg", caption: "Empowering young girls with menstrual health essentials 🌸" },
+      { src: "/gallery/girls-hygiene/FullSizeRender.jpg", caption: "Community outreach for women's health and hygiene dignity 🌼" },
+      { src: "/gallery/girls-hygiene/FullSizeRender-1.jpg", caption: "Delivering hygiene kits with care and education 🤝💜" },
+      { src: "/gallery/girls-hygiene/FullSizeRender-2.jpg", caption: "Supporting 3,000+ girls across communities with monthly hygiene kits ✨" }
     ],
   },
   // {
@@ -97,8 +222,18 @@ const GALLERY_CATEGORIES = [
       { src: "/gallery/mid-day-meal/mid5.png", caption: "\"A simple meal can spark a child’s smile and strength for the day. 😊🍛\"" },
       { src: "/gallery/mid-day-meal/mid6.png", caption: "\"Midday meals, endless possibilities — because no child should learn hungry. ✨📖\"" },
       { src: "/gallery/mid-day-meal/mid7.png", caption: "\"Spreading kindness through every serving and every smile. ❤️🥄\"" },
-      { src: "/gallery/mid-day-meal/mid8.png", caption: "\"Feeding children, empowering communities, building a better future. 🌍🍲\"" }
+      { src: "/gallery/mid-day-meal/mid8.png", caption: "\"Feeding children, empowering communities, building a better future. 🌍🍲\"" },
+      ...MID_DAY_MEAL_NEW_IMAGES
     ],
+  },
+  {
+    id: "nepal",
+    title: "Nepal Flood Relief Campaign",
+    description: "Emergency humanitarian aid, essential food kits, clean water, and on-ground relief support for flood-affected communities and animals in Nepal.",
+    icon: "🌊",
+    date: "Relief Mission",
+    coverImage: nepalFile("00f54df2-4769-4cfa-a014-cb4f9936657c.jpg"),
+    images: NEPAL_FLOOD_IMAGES,
   },
   {
     id: "womens-league",
@@ -111,7 +246,16 @@ const GALLERY_CATEGORIES = [
       { src: "/programmes/womens-league.jpg", caption: "“Empowering women through football — our squad ready for the first-ever top division senior league in Rajasthan.” 🏆⚽" },
       { src: "/gallery/womens-league/wom1.jpeg", caption: "\"Strong on the field, unstoppable in spirit. ⚽🔥\"" },
       { src: "/gallery/womens-league/wom2.jpeg", caption: "\"She believed she could, so she played like a champion. 💪⚽\"" },
-      { src: "/gallery/womens-league/wom3.jpeg", caption: "\"Breaking barriers, scoring goals, inspiring generations. 🌟🥅\"" }
+      { src: "/gallery/womens-league/wom3.jpeg", caption: "\"Breaking barriers, scoring goals, inspiring generations. 🌟🥅\"" },
+      { src: "/gallery/womens-league/wom-squad-25-26.jpg", caption: "R-League Senior Women's A Division — JCFC Squad 2025–26 🏆⚽" },
+      { src: "/gallery/womens-league/wom-opening-4-1.jpg", caption: "Opening Day: JCFC 4–1 vs Real Jaipur FC (Anchal 2, Ritiksha, Anju) 🔥" },
+      { src: "/gallery/womens-league/wom-celebration-pink.jpg", caption: "Goal celebration in pink — JCFC Women's Team in R-League A Division 💕⚽" },
+      { src: "/gallery/womens-league/wom-match-action.jpg", caption: "Match action (#19) during the Rajasthan Senior Women's A Division ⚡" },
+      { src: "/gallery/womens-league/wom-armband.jpg", caption: "Captain's armband moment before kick-off — leadership on the pitch ✨" },
+      { src: "/gallery/womens-league/wom-huddle.jpg", caption: "Team unity & victory salute after a strong performance 🙌" },
+      { src: "/gallery/womens-league/wom-collage.jpg", caption: "Highlights collage from the R-League Women's A Division 2025–26 📸" },
+      { src: "/gallery/womens-league/wom-team-black-1.jpg", caption: "JCFC Women's players celebrating in the black & pink away kit 🖤⚽" },
+      { src: "/gallery/womens-league/wom-team-black-2.jpg", caption: "Team spirit & smiles in the JCFC black kit 🌟" }
     ],
   },
   {

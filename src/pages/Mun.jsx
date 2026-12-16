@@ -96,6 +96,23 @@ const initiatives = [
     image: "/programmes/youth.jpeg",
     stat: "50+", statLabel: "Youth Sponsored",
     accent: "#5B21B6", accentLight: "#F5F0FF",
+    link: "/ourwork/youth-kickstart",
+    linkLabel: "View JCFC Men's Team Report & Kit",
+  },
+  {
+    id: "nepal-flood-relief",
+    title: "Nepal Flood Relief Campaign",
+    tagline: "Emergency Aid & Humanitarian Relief",
+    description: "In response to devastating floods in Nepal, our relief team deployed on the ground to pack and distribute essential food rations, clean drinking water, and emergency supplies to displaced families, children, and animals in urgent need.",
+    highlights: [
+      "Emergency food kits and clean drinking water distribution",
+      "Direct on-ground relief outreach across flood-affected areas",
+      "Essential care supplies for families, children, and animals",
+      "Rapid volunteer mobilization for disaster response",
+    ],
+    image: "/gallery/nepal/iCloud%20Photos%20from%20Devdeep%20Gurjar/00f54df2-4769-4cfa-a014-cb4f9936657c.jpg",
+    stat: "Active", statLabel: "Nepal Relief Drive",
+    accent: "#0369A1", accentLight: "#F0F9FF",
   },
 ];
 
@@ -235,6 +252,15 @@ function InitiativeRow({ item, idx }) {
             </motion.div>
           ))}
         </div>
+
+        {item.link && (
+          <Link to={item.link} style={{ textDecoration: "none", width: "fit-content", marginTop: 6 }}>
+            <motion.span whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
+              style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "11px 20px", borderRadius: 12, fontFamily: "var(--f-body)", fontSize: "0.86rem", fontWeight: 700, color: "white", background: item.accent, boxShadow: "0 4px 14px rgba(0,0,0,0.14)" }}>
+              {item.linkLabel || "View Details"} <ArrowRight style={{ width: 15, height: 15 }} />
+            </motion.span>
+          </Link>
+        )}
       </div>
     </motion.div>
   );

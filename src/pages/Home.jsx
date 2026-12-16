@@ -28,6 +28,7 @@ const PROGRAMMES = [
   { id:"youth-kickstart", title:"Youth Kickstart Programme",  desc:"Running for 4–5 years, we support talented youth from financially challenged backgrounds — providing sports training, education, accommodation and nutrition. Proud sponsors of Jaipur City Football Club.", icon:"⚽", img:"/programmes/youth.jpeg", stat:"4–5 Yrs", statLabel:"Running Strong" },
   { id:"womens-league", title:"Rajasthan Women's Football League", desc:"Supporting the first-ever top division senior women's football league in Rajasthan, featuring 5 teams, double-leg matches, and full accommodation, training, and kit support.", icon:"🏆", img:"/programmes/womens-league.jpg", stat:"5", statLabel:"Top Teams" },
   { id:"bird-feeding", title:"Bird Feeding",  desc:"Providing food and water to birds across the city — ensuring our feathered friends never go hungry or thirsty.", icon:"🐦", img:"/gallery/bird-feeding/bir1.jpeg", stat:"Daily", statLabel:"Feeding Drives" },
+  { id:"nepal", title:"Nepal Flood Relief Campaign", desc:"Emergency humanitarian aid, essential food kits, clean water, and on-ground relief support for communities and animals affected by devastating floods in Nepal.", icon:"🌊", img:"/gallery/nepal/iCloud%20Photos%20from%20Devdeep%20Gurjar/00f54df2-4769-4cfa-a014-cb4f9936657c.jpg", stat:"Active", statLabel:"Flood Relief Mission" },
 ];
 
 const STATS = [
@@ -241,7 +242,7 @@ export default function Home() {
         <div className="marquee-inner">
           {[...Array(2)].map((_,o) => (
             <div key={o} style={{ display:"flex", flexShrink:0 }}>
-              {["🐄  35,000+ Cows Fed","🐕  7,000+ Dogs Cared","💜  3,000+ Girls Helped","🍛  12,000+ Mid-Day Meals","📚  500+ Students Supported","⚽  Youth Kickstart Programme","🏥  NGO Life Support","❤  Compassion For Every Life"].map((t,i) => (
+              {["🐄  35,000+ Cows Fed","🐕  7,000+ Dogs Cared","💜  3,000+ Girls Helped","🍛  12,000+ Mid-Day Meals","📚  500+ Students Supported","🌊  Nepal Flood Relief","⚽  Youth Kickstart Programme","🏥  NGO Life Support","❤  Compassion For Every Life"].map((t,i) => (
                 <span key={i} style={{ fontFamily:"var(--f-body)", fontSize:"0.82rem", fontWeight:500, letterSpacing:"0.06em", color:"rgba(255,255,255,0.90)", padding:"4px 36px", borderRight:"1px solid rgba(255,255,255,0.20)", whiteSpace:"nowrap" }}>{t}</span>
               ))}
             </div>

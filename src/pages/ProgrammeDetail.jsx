@@ -4,6 +4,8 @@ import { motion } from "framer-motion";
 import { Heart, ArrowRight, Images, CheckCircle } from "lucide-react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import YouthKickstartMensSection from "../components/YouthKickstartMensSection";
+import WomensTeamSection from "../components/WomensTeamSection";
 
 // Programme Data
 const PROGRAMME_DATA = {
@@ -112,6 +114,20 @@ const PROGRAMME_DATA = {
       "Community awareness about bird conservation",
       "Supporting injured and orphaned birds"
     ]
+  },
+  "nepal": {
+    title: "Nepal Flood Relief Campaign",
+    tagline: "Emergency Aid & On-Ground Relief for Flood-Affected Communities",
+    icon: "🌊",
+    heroImg: "/gallery/nepal/iCloud%20Photos%20from%20Devdeep%20Gurjar/00f54df2-4769-4cfa-a014-cb4f9936657c.jpg",
+    description: "When severe floods struck communities across Nepal, United for Animal Welfare mobilized on-ground relief teams to deliver immediate humanitarian support. Our campaign focuses on distributing emergency food kits, clean drinking water, essential hygiene and family supplies, and caring for displaced residents and animals in flood-impacted areas.",
+    points: [
+      "Packing and distributing emergency food rations and relief kits",
+      "Providing clean drinking water and essential daily supplies",
+      "Direct on-ground outreach to flood-affected families and children",
+      "Supporting displaced animals and vulnerable communities",
+      "Coordinating rapid disaster response with local volunteers"
+    ]
   }
 };
 
@@ -169,15 +185,40 @@ export default function ProgrammeDetail() {
               ))}
             </ul>
 
-            <Link to={`/gallery?category=${id}`} style={{ textDecoration: "none" }}>
-              <motion.span 
-                style={{ display: "inline-flex", alignItems: "center", gap: 10, background: "linear-gradient(135deg, #F3842C, #E67E22)", color: "white", padding: "14px 28px", borderRadius: 12, fontFamily: "var(--f-body)", fontWeight: 700, fontSize: "1rem", boxShadow: "0 4px 16px rgba(243,132,44,0.3)" }}
-                whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}>
-                <Images style={{ width: 18, height: 18 }} /> View Programme Gallery
-              </motion.span>
-            </Link>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+              <Link to={`/gallery?category=${id}`} style={{ textDecoration: "none" }}>
+                <motion.span 
+                  style={{ display: "inline-flex", alignItems: "center", gap: 10, background: "linear-gradient(135deg, #F3842C, #E67E22)", color: "white", padding: "14px 28px", borderRadius: 12, fontFamily: "var(--f-body)", fontWeight: 700, fontSize: "1rem", boxShadow: "0 4px 16px rgba(243,132,44,0.3)" }}
+                  whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}>
+                  <Images style={{ width: 18, height: 18 }} /> View Programme Gallery
+                </motion.span>
+              </Link>
+              {id === "youth-kickstart" && (
+                <motion.button
+                  type="button"
+                  onClick={() => document.getElementById("jcfc-mens-data")?.scrollIntoView({ behavior: "smooth", block: "start" })}
+                  whileHover={{ scale: 1.04 }}
+                  whileTap={{ scale: 0.96 }}
+                  style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#FFF4EB", color: "#E67E22", border: "1.5px solid rgba(243,132,44,0.3)", padding: "14px 24px", borderRadius: 12, fontFamily: "var(--f-body)", fontWeight: 700, fontSize: "0.96rem", cursor: "pointer" }}>
+                  ⚽ View Men's Team Report &amp; Kit ↓
+                </motion.button>
+              )}
+              {id === "womens-league" && (
+                <motion.button
+                  type="button"
+                  onClick={() => document.getElementById("jcfc-womens-data")?.scrollIntoView({ behavior: "smooth", block: "start" })}
+                  whileHover={{ scale: 1.04 }}
+                  whileTap={{ scale: 0.96 }}
+                  style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#FDF2F8", color: "#BE185D", border: "1.5px solid rgba(190,24,93,0.28)", padding: "14px 24px", borderRadius: 12, fontFamily: "var(--f-body)", fontWeight: 700, fontSize: "0.96rem", cursor: "pointer" }}>
+                  🏆 View Women's Team Report &amp; Stats ↓
+                </motion.button>
+              )}
+            </div>
           </motion.div>
         </div>
+
+        {id === "youth-kickstart" && <YouthKickstartMensSection />}
+        {id === "womens-league" && <WomensTeamSection />}
       </div>
 
       <Footer />
