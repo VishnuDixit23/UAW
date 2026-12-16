@@ -54,8 +54,18 @@ export const initiateWebsitePayment = async (paymentData) => {
   return response.data;
 };
 
+export const initiateWebsitePaymentDirect = async (paymentData) => {
+  const response = await api.post('/user/transactionOnWebsiteDirect', paymentData);
+  return response.data;
+};
+
 export const sendDonationLink = async (paymentData) => {
   const response = await api.post('/payment/donation/transactionByLinkSend', paymentData);
+  return response.data;
+};
+
+export const sendDonationLinkDirect = async (paymentData) => {
+  const response = await api.post('/user/transactionByLinkSendDirect', paymentData);
   return response.data;
 };
 

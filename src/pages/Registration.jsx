@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import Cookies from "js-cookie";
 import {
   Heart, ArrowLeft, Building2, MapPin, CreditCard, Landmark, ShieldCheck,
   Loader2, LogIn, Send, Banknote, Globe, X, User, Phone,
@@ -11,10 +10,10 @@ import Footer from "../components/Footer";
 import { Link, useNavigate } from "react-router-dom";
 import {
   initiateWebsitePayment,
+  initiateWebsitePaymentDirect,
   sendDonationLink,
+  sendDonationLinkDirect,
   submitCashPayment,
-  registerUser,
-  seedCsrfToken,
 } from "../lib/api";
 import { useAuth } from "../lib/AuthContext";
 import {
@@ -35,23 +34,6 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 function normalizePhone(raw) {
   const digits = (raw || "").toString().replace(/\D/g, "");
   return digits.length === 12 && digits.startsWith("91") ? digits.slice(2) : digits;
-}
-
-function splitNameForRegistration(fullName) {
-  const parts = fullName.trim().split(/\s+/).filter(Boolean);
-  let first = (parts[0] || "").replace(/[^a-zA-Z0-9_]/g, "");
-  if (first.length < 3) {
-    first = (first || "Donor").padEnd(3, "_");
-  }
-  first = first.slice(0, 20);
-  const lastname = parts.slice(1).join(" ").trim();
-  return lastname ? { firstname: first, lastname } : { firstname: first };
-}
-
-function isUserNotFoundError(err) {
-  const status = err.response?.status;
-  const msg = (err.response?.data?.message || err.message || "").toLowerCase();
-  return status === 404 || msg.includes("user not found") || msg.includes("register first");
 }
 
 export default function Registration() {
@@ -103,7 +85,8 @@ export default function Registration() {
 
   const executeOnlinePayment = async (payload, chosenMethod) => {
     if (chosenMethod === "website") {
-      const res = await initiateWebsitePayment({ ...payload, paymentMethod: "initiateOnWebsite" });
+      const initiatePayment = isLoggedIn ? initiateWebsitePayment : initiateWebsitePaymentDirect;
+      const res = await initiatePayment({ ...payload, paymentMethod: "initiateOnWebsite" });
       if (res.success && res.data) {
         window.location.href = res.data;
         return true;
@@ -111,7 +94,8 @@ export default function Registration() {
       setError(res.message || "Payment initiation failed");
       return false;
     }
-    const res = await sendDonationLink(payload);
+    const sendLink = isLoggedIn ? sendDonationLink : sendDonationLinkDirect;
+    const res = await sendLink(payload);
     if (res.success) {
       setSuccess("✅ Payment link sent to your email and WhatsApp!");
       return true;
@@ -184,28 +168,6 @@ export default function Registration() {
     try {
       await executeOnlinePayment(payload, activeMethod);
     } catch (err) {
-      // Fallback for backends that require a user row before initiating payment
-      if (!isLoggedIn && isUserNotFoundError(err)) {
-        try {
-          if (!Cookies.get("XSRF-TOKEN")) {
-            await seedCsrfToken().catch(() => {});
-          }
-          const nameParts = splitNameForRegistration(donorName);
-          await registerUser({
-            ...nameParts,
-            phoneNumber: donorPhone,
-            email: donorEmail,
-          }).catch((regErr) => {
-            if (regErr.response?.status !== 409) throw regErr;
-          });
-          await executeOnlinePayment(payload, activeMethod);
-          return;
-        } catch (fallbackErr) {
-          const fbData = fallbackErr.response?.data;
-          setError(fbData?.message || (typeof fbData === "string" ? fbData : null) || fallbackErr.message || "Something went wrong.");
-          return;
-        }
-      }
       const data = err.response?.data;
       setError(data?.message || (typeof data === "string" ? data : null) || err.message || "Something went wrong.");
     } finally {
