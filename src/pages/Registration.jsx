@@ -82,6 +82,10 @@ export default function Registration() {
 
   const activeMethod = isLoggedIn ? method : (method === "cash" ? "website" : method);
   const getMethodColor = () => METHODS.find(m => m.id === activeMethod)?.color || "#F3842C";
+  const zeroPhoneNeedsSpecificEmail = !isLoggedIn
+    && normalizePhone(guestDonor.phone) === "0000000000"
+    && guestDonor.email.trim().toLowerCase() !== "abc@gmail.com";
+  const submitDisabled = loading || zeroPhoneNeedsSpecificEmail;
 
   const executeOnlinePayment = async (payload, chosenMethod) => {
     if (chosenMethod === "website") {
@@ -139,6 +143,10 @@ export default function Registration() {
       }
       if (!/^[0-9]{10}$/.test(donorPhone)) {
         setError("Please enter a valid 10-digit mobile number.");
+        return;
+      }
+      if (donorPhone === "0000000000" && donorEmail.toLowerCase() !== "abc@gmail.com") {
+        setError("For mobile number 0000000000, please enter abc@gmail.com.");
         return;
       }
       if (!EMAIL_REGEX.test(donorEmail)) {
@@ -331,6 +339,7 @@ export default function Registration() {
                               placeholder="you@example.com"
                               value={guestDonor.email}
                               onChange={e => { setGuestDonor({ ...guestDonor, email: e.target.value }); setError(""); }}
+                              hint={zeroPhoneNeedsSpecificEmail ? "For mobile number 0000000000, only abc@gmail.com is accepted." : undefined}
                               required
                             />
                             <DonorInput
@@ -398,7 +407,7 @@ export default function Registration() {
 
                       <motion.button
                         type="submit"
-                        disabled={loading}
+                        disabled={submitDisabled}
                         whileHover={{ scale: 1.015, y: -1 }}
                         whileTap={{ scale: 0.985 }}
                         style={{
@@ -415,9 +424,9 @@ export default function Registration() {
                           padding: "16px",
                           borderRadius: 14,
                           border: "none",
-                          cursor: loading ? "wait" : "pointer",
+                          cursor: submitDisabled ? "not-allowed" : "pointer",
                           boxShadow: `0 4px 16px ${getMethodColor()}55`,
-                          opacity: loading ? 0.7 : 1,
+                          opacity: submitDisabled ? 0.7 : 1,
                           transition: "all 0.3s",
                         }}>
                         {loading ? <Loader2 size={20} style={{ animation: "spin 1s linear infinite" }} /> : (
